@@ -1,19 +1,23 @@
-import { createStore } from "vuex"
+import { createStore } from "vuex";
 
 export default createStore({
-	state: {
-		// Define your state here
-	},
-	getters: {
-		// Define your getters here
-	},
-	mutations: {
-		// Define your mutations here
-	},
-	actions: {
-		// Define your actions here
-	},
-	modules: {
-		// Define your modules here
-	},
-})
+  state: {
+    user: null,
+  },
+  getters: {
+    username: (state) => state.user?.username || "",
+    userRoles: (state) => state.user?.roles || [],
+    isAdmin: (state) => state.user?.roles?.includes("Admin") || false,
+    isEditor: (state) => state.user?.roles?.includes("Editor") || false,
+  },
+  mutations: {
+    setUser(state, user) {
+      state.user = user;
+    },
+    clearUser(state) {
+      state.user = null;
+    },
+  },
+  actions: {},
+  modules: {},
+});
